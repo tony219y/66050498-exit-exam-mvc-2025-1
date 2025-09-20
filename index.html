@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <!-- ========================================
+         CROWDFUNDING SYSTEM - HTML STRUCTURE
+         ========================================
+         
+         ไฟล์นี้เป็นโครงสร้าง HTML หลักของระบบระดมทุนโครงการ
+         ใช้แนวคิด MVC (Model-View-Controller) Design Pattern
+         
+         ฟีเจอร์หลัก:
+         - หน้ารวมโครงการ (เรียงตามโครงการที่ใกล้หมดเวลาก่อน)
+         - หน้ารายละเอียดโครงการ (พร้อม Progress Bar)
+         - ระบบยืนยันตัวตนแบบง่าย
+         - การสนับสนุนโครงการพร้อม Reward Tiers และ Stretch Goals
+    -->
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crowdfunding MVC System</title>
+    
+    <!-- Tailwind CSS Framework สำหรับการจัดแต่ง UI -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom CSS Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gray-50 text-gray-900">
+    <!-- ========================================
+         MAIN CONTAINER - ภาชนะหลัก
+         ======================================== -->
+    <div class="container mx-auto p-6">
+        
+        <!-- ========================================
+             HEADER SECTION - ส่วนหัว
+             ======================================== -->
+        <header class="flex justify-between items-center mb-6">
+            <!-- ชื่อแอปพลิเคชัน -->
+            <h1 class="text-3xl font-bold">
+                <a href="#" id="home-link" class="hover:text-blue-600 transition-colors">
+                    Crowdfunding Platform
+                </a>
+            </h1>
+            
+            <!-- ส่วนแสดงสถานะการเข้าสู่ระบบ -->
+            <div id="user-display" class="text-lg">
+                <!-- สถานะการเข้าสู่ระบบจะถูกแสดงผลโดย Controller -->
+                <a href="#login" id="login-link" class="text-blue-500 hover:text-blue-700 transition-colors">
+                    เข้าสู่ระบบ
+                </a>
+            </div>
+        </header>
+        
+        <!-- ========================================
+             MAIN CONTENT AREA - พื้นที่เนื้อหาหลัก
+             ======================================== -->
+        <!-- 
+             พื้นที่นี้จะแสดงผลหน้าเว็บต่างๆ ตามการทำงานของ Controller:
+             - หน้ารวมโครงการ (default)
+             - หน้ารายละเอียดโครงการ (#project/{id})
+             - หน้าเข้าสู่ระบบ (#login)
+             - ฟอร์มการสนับสนุน
+        -->
+        <div id="app" class="min-h-screen">
+            <!-- เนื้อหาจะถูกแสดงผลโดย JavaScript -->
+        </div>
+        
+    </div>
+
+    <!-- ========================================
+         JAVASCRIPT MODULES - โมดูล JavaScript
+         ======================================== -->
+    
+    <!-- 
+         โมดูล JavaScript ทั้งหมดใช้ ES6 Modules
+         โหลดตามลำดับที่ถูกต้อง:
+         1. data.js - ฐานข้อมูลและฟังก์ชันเข้าถึงข้อมูล
+         2. model.js - Business Logic และ Business Rules
+         3. view.js - การแสดงผล UI
+         4. controller.js - การควบคุมและประสานงาน
+    -->
+    
+    <!-- Data Layer - เลเยอร์ข้อมูล -->
+    <script type="module" src="js/data.js"></script>
+    
+    <!-- Model Layer - เลเยอร์โมเดล -->
+    <script type="module" src="js/model.js"></script>
+    
+    <!-- View Layer - เลเยอร์การแสดงผล -->
+    <script type="module" src="js/view.js"></script>
+    
+    <!-- Controller Layer - เลเยอร์ควบคุม -->
+    <script type="module" src="js/controller.js"></script>
+    
+</body>
+</html>

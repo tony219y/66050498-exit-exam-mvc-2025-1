@@ -1,0 +1,147 @@
+/**
+ * ========================================
+ * CROWDFUNDING SYSTEM - CUSTOM STYLES
+ * ========================================
+ * 
+ * ไฟล์นี้ประกอบด้วย Custom CSS สำหรับระบบระดมทุนโครงการ
+ * ใช้ร่วมกับ Tailwind CSS Framework
+ * 
+ * ฟีเจอร์หลัก:
+ * - การจัดแต่งฟอนต์และ Typography
+ * - Animation และ Transition Effects
+ * - Hover Effects สำหรับการโต้ตอบ
+ * - Responsive Design Support
+ */
+
+/* ========================================
+   GLOBAL STYLES - สไตล์ทั่วไป
+   ======================================== */
+
+/**
+ * กำหนดฟอนต์หลักสำหรับทั้งระบบ
+ * ใช้ฟอนต์ Inter เพื่อความสวยงามและอ่านง่าย
+ */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ========================================
+   PROJECT CARD STYLES - สไตล์การ์ดโครงการ
+   ======================================== */
+
+/**
+ * การ์ดโครงการ - Project Card
+ * เพิ่ม Transition Effects สำหรับการเคลื่อนไหวที่นุ่มนวล
+ */
+.project-card {
+    /* Transition สำหรับ transform และ box-shadow */
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    
+    /* เพิ่มการเปลี่ยนแปลงเมื่อ hover */
+    cursor: pointer;
+}
+
+/**
+ * Hover Effect สำหรับการ์ดโครงการ
+ * ยกการ์ดขึ้นเล็กน้อยและเพิ่มเงาเพื่อให้ดูมีมิติ
+ */
+.project-card:hover {
+    /* ยกการ์ดขึ้น 5px */
+    transform: translateY(-5px);
+    
+    /* เพิ่มเงาที่เข้มขึ้น */
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* ========================================
+   LOGIN CONTAINER STYLES - สไตล์คอนเทนเนอร์เข้าสู่ระบบ
+   ======================================== */
+
+/**
+ * คอนเทนเนอร์หน้าเข้าสู่ระบบ
+ * เพิ่ม Animation เมื่อแสดงผลหน้า
+ */
+.login-container {
+    /* ใช้ animation fadeIn เมื่อโหลดหน้า */
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* ========================================
+   ANIMATIONS - แอนิเมชัน
+   ======================================== */
+
+/**
+ * Animation สำหรับการแสดงผลหน้าเข้าสู่ระบบ
+ * เริ่มจากโปร่งใสและเลื่อนขึ้นเล็กน้อย แล้วค่อยๆ ปรากฏขึ้น
+ */
+@keyframes fadeIn {
+    from {
+        /* เริ่มต้น: โปร่งใสและเลื่อนลง 10px */
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        /* สิ้นสุด: ทึบแสงและอยู่ในตำแหน่งปกติ */
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   RESPONSIVE DESIGN - การออกแบบแบบตอบสนอง
+   ======================================== */
+
+/**
+ * ปรับปรุงการแสดงผลสำหรับหน้าจอขนาดเล็ก
+ * ใช้ Mobile-First Approach
+ */
+@media (max-width: 768px) {
+    .project-card {
+        /* ลดระยะห่างของ hover effect ในหน้าจอเล็ก */
+        transition: transform 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    }
+    
+    .project-card:hover {
+        /* ลดการยกขึ้นในหน้าจอเล็กเพื่อความเหมาะสม */
+        transform: translateY(-3px);
+        box-shadow: 0 8px 12px rgba(0, 0, 0, 0.08);
+    }
+}
+
+/* ========================================
+   ACCESSIBILITY IMPROVEMENTS - การปรับปรุงการเข้าถึง
+   ======================================== */
+
+/**
+ * ปรับปรุงการเข้าถึงสำหรับผู้ใช้ที่ใช้ Screen Reader
+ * และผู้ที่มีปัญหาด้านการมองเห็น
+ */
+@media (prefers-reduced-motion: reduce) {
+    .project-card,
+    .login-container {
+        /* ปิด animation สำหรับผู้ใช้ที่ต้องการลดการเคลื่อนไหว */
+        animation: none;
+        transition: none;
+    }
+    
+    .project-card:hover {
+        /* ลด hover effect สำหรับผู้ใช้ที่ต้องการลดการเคลื่อนไหว */
+        transform: none;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+}
+
+/* ========================================
+   DARK MODE SUPPORT - รองรับโหมดมืด
+   ======================================== */
+
+/**
+ * รองรับ Dark Mode สำหรับผู้ใช้ที่ชอบธีมมืด
+ * (สำหรับการใช้งานในอนาคต)
+ */
+@media (prefers-color-scheme: dark) {
+    .project-card:hover {
+        /* ปรับเงาให้เข้ากับธีมมืด */
+        box-shadow: 0 10px 15px rgba(255, 255, 255, 0.1);
+    }
+}
